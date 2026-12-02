@@ -1,5 +1,7 @@
 PROCESSOR 18F25K40
 #include <xc.inc>
+    
+; La LED_0 est branché au port RC0
 
 ; Configuration ================================================================
 config FEXTOSC = OFF           ; Pas de source d'horloge externe
@@ -23,12 +25,12 @@ goto Low_ISR
 ; Programme principal ==========================================================
 org 0x100   
 
-init:
-    ; Initialisation    
+init: ; Initialisation
+    bsf TRISC0   ; Met le port C0 en écriture
+    bsf LATC0    ; Allume la led_0
     goto loop
 
-loop:
-    ; Boucle infinie
+loop: ; Boucle infinie
     goto loop
 
 ; Routines d'interruption ======================================================    
