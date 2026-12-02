@@ -8,7 +8,7 @@ config FEXTOSC = OFF           ; Pas de source d'horloge externe
 config RSTOSC = HFINTOSC_64MHZ ; Horloge interne de 64 MHz
 config WDTE = OFF              ; Desactiver le watchdog	timer
 	
-PSECT   code, abs
+PSECT code, abs
    
 ; Vecteur de reset =============================================================
 org     0x000
@@ -26,7 +26,7 @@ goto Low_ISR
 org 0x100   
 
 init: ; Initialisation
-    bsf TRISC0   ; Met le port C0 en écriture
+    bcf TRISC0   ; Met le port C0 en écriture
     bsf LATC0    ; Allume la led_0
     goto loop
 
