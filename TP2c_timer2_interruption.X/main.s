@@ -63,7 +63,7 @@ inverser_LEDM:
 High_ISR:
     btfsc PIR4, 1
     call inverser_LEDM
-    bcf PIR4, 1    ; Remet TMR2IF à 0
+    bcf PIR4, 1    ; Remet TMR2IF ? 0
     retfie
     
 Low_ISR:  
